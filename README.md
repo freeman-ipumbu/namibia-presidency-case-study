@@ -32,7 +32,12 @@ The constitutional feature balances two institutional photographs with the Offic
 - A cohesive portrait gallery spanning Namibia’s presidential history.
 - The four NDP6 pillars, with links to the official policy document.
 - A dated newsroom, category filters, local search and individual record pages.
-- A searchable document library, a media lightbox and a downloadable review media kit.
+- A four-photograph homepage slideshow with pause, manual selection, keyboard controls and reduced-motion behaviour.
+- A homepage “Watch & listen” selection, a six-record newsroom preview and a searchable media room with 14 records: eight photographs and six recordings, including two interviews.
+- Photo details with dates, credits, rights, dimensions, downloads and original-source links; recording details identify the publisher and keep playback with its source.
+- Local video posters and click-to-load YouTube playback through the privacy-enhanced embed domain.
+- Direct links to the Presidency’s official Facebook, X, Instagram and YouTube channels.
+- A searchable document library and a downloadable review media kit with 16 files, about 2 MB, including eight source-credited photographs and machine-readable source catalogues.
 - Breadcrumbs, printable official-record pages and copyable record links.
 - A prominent enquiry and suggestion form with real server validation and a receipt reference.
 - A map that loads on request, alongside the published address and contact routes.
@@ -45,6 +50,10 @@ The constitutional feature balances two institutional photographs with the Offic
 
 <img src="images/enquiries-mobile.png" width="390" alt="The enquiry form at a 390 pixel phone width">
 
+![Homepage photograph slideshow with source credits and manual controls](images/home-slideshow-desktop.png)
+
+![Searchable media room with photographs, recordings and interviews](images/media-room-desktop.png)
+
 ## Engineering choices
 
 Pages are generated as lightweight HTML, with self-hosted fonts and optimized WebP photography. Cloudflare Pages serves the public prototype, with a Worker handling security headers and enquiry requests; D1 stores accepted submissions. The review inbox requires a separate secret and keeps it in memory only. GitHub Actions builds, tests and deploys the committed source from the private repository.
@@ -52,6 +61,8 @@ Pages are generated as lightweight HTML, with self-hosted fonts and optimized We
 Server validation, request size limits, origin checks, prepared database statements, idempotency and rate limits protect the submission flow. Security headers restrict browser capabilities and script sources. Submitted text is rendered through DOM text nodes.
 
 The review build saves messages for the project team. It does not send them to the Office of the President or make a booking.
+
+The media catalogue separates event dates, publication dates and source-check dates. Video posters load locally; the YouTube player is created only after an explicit load action and removed when the viewer closes. The page also offers an original-source link. These choices keep attribution visible and avoid loading a third-party player as visitors browse.
 
 ```mermaid
 flowchart LR
@@ -68,9 +79,11 @@ The information architecture was informed by official presidential websites, inc
 
 Namibian facts and records were checked against the [Office of the President](https://op.gov.na/). The content is a curated snapshot, with links to original sources. It is not a live government feed.
 
+Official social destinations are [Facebook — NamibianPresidency](https://www.facebook.com/NamibianPresidency/), [X — NamPresidency](https://x.com/NamPresidency), [Instagram — namibianpresidency](https://www.instagram.com/namibianpresidency/) and [YouTube — @NamibianPresidency](https://www.youtube.com/@NamibianPresidency). The website links to these channels; it does not duplicate a live social feed.
+
 ## Validation
 
-The Cloudflare release passed 15 automated tests. A live form submission returned a receipt and was verified in D1 and the protected inbox; unauthorised inbox access returned HTTP 401. The constitutional feature was checked at seven widths without horizontal overflow.
+The current update passed 21 automated tests for both hosting targets. A final visual pass recorded 76 page/viewport checks across 29 routes with no horizontal overflow or broken images. All four slideshow states retained stable container heights at 390, 1024 and 1440px. Media filters, search, empty states, photo metadata, focus return and player removal were checked in the browser, and the Council on Foreign Relations recording played successfully. The core-site checks also verified live enquiry storage, protected inbox access and rejection of unauthorised access.
 
 See [QA.md](QA.md) for the completed layout, interaction and backend checks, including their limits. These checks support the public prototype; production governance and an official domain remain separate launch decisions.
 
