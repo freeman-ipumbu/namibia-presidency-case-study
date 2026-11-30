@@ -32,8 +32,9 @@ The constitutional feature balances two institutional photographs with the Offic
 - A cohesive portrait gallery spanning Namibia’s presidential history.
 - The four NDP6 pillars, with links to the official policy document.
 - A dated newsroom, category filters, local search and individual record pages.
-- A four-photograph homepage slideshow with pause, manual selection, keyboard controls and reduced-motion behaviour.
-- A homepage “Watch & listen” selection, a six-record newsroom preview and a searchable media room with 14 records: eight photographs and six recordings, including two interviews.
+- A six-photograph homepage slideshow linked to a horizontal strip of six photographic thumbnails. A shared 6.5-second cycle advances the feature and its active thumbnail.
+- Pause/Play, manual selection, keyboard navigation and a touch-scrollable thumbnail strip, with reduced-motion and visibility safeguards.
+- All six recordings in the homepage “Watch & listen” section, a six-record newsroom preview and a searchable media room with 14 records: eight photographs and six recordings, including two interviews.
 - Photo details with dates, credits, rights, dimensions, downloads and original-source links; recording details identify the publisher and keep playback with its source.
 - Local video posters and click-to-load YouTube playback through the privacy-enhanced embed domain.
 - Direct links to the Presidency’s official Facebook, X, Instagram and YouTube channels.
@@ -64,6 +65,8 @@ The review build saves messages for the project team. It does not send them to t
 
 The media catalogue separates event dates, publication dates and source-check dates. Video posters load locally; the YouTube player is created only after an explicit load action and removed when the viewer closes. The page also offers an original-source link. These choices keep attribution visible and avoid loading a third-party player as visitors browse.
 
+The photo feature and thumbnail strip share one rotation timer. Automatic advance continues with a pointer resting over the gallery; focus, manual navigation and thumbnail-strip interaction pause it until the visitor chooses Play. Rotation also suspends while the page is in the background, the gallery is offscreen or a media dialog is open. Reduced-motion mode starts paused and keeps every manual control available.
+
 ```mermaid
 flowchart LR
   V[Visitor] --> W[Website and Worker]
@@ -83,7 +86,11 @@ Official social destinations are [Facebook — NamibianPresidency](https://www.f
 
 ## Validation
 
-The current update passed 21 automated tests for both hosting targets. A final visual pass recorded 76 page/viewport checks across 29 routes with no horizontal overflow or broken images. All four slideshow states retained stable container heights at 390, 1024 and 1440px. Media filters, search, empty states, photo metadata, focus return and player removal were checked in the browser, and the Council on Foreign Relations recording played successfully. The core-site checks also verified live enquiry storage, protected inbox access and rejection of unauthorised access.
+Validation for the six-photo update passed 23 automated tests, including synchronized feature/thumbnail advance, loop and resize behaviour, pointer/focus interaction and suspension safeguards. Twelve targeted page/viewport checks covered the homepage at 320, 390, 700, 768, 1024, 1440, 1680 and 1920px, plus the newsroom and media room at 390 and 1440px. Every check reported no horizontal overflow, no broken images and one main heading.
+
+All six photographs were checked at 390, 1024 and 1440px, for 18 stable-height states without overflow. Browser observations confirmed automatic photograph and horizontal-strip movement on a phone while page position and gallery height stayed fixed; the desktop feature also advanced without moving the page.
+
+The previous full multimedia audit recorded 76 page/viewport checks across 29 routes with no horizontal overflow or broken images. Those results are retained as a baseline for the expanded homepage. Earlier browser checks also verified media filters, search, empty states, photo metadata, focus return, player removal and Council on Foreign Relations playback. Core-site checks verified live enquiry storage, protected inbox access and rejection of unauthorised access.
 
 See [QA.md](QA.md) for the completed layout, interaction and backend checks, including their limits. These checks support the public prototype; production governance and an official domain remain separate launch decisions.
 

@@ -1,8 +1,8 @@
 # Verification record
 
-Tested on 30 November 2026 for the public [Cloudflare prototype](https://ootp-namibia.pages.dev).
+Verification recorded on 30 November 2026 for the [Cloudflare prototype](https://ootp-namibia.pages.dev). The six-photo homepage update is published from private source commit `a580747b8ab9757f47c7be71eb28be69e1aa3a30` through successful GitHub Actions run `46455407499`. Its targeted validation is recorded below.
 
-## Deployed Cloudflare checks
+## Earlier deployed Cloudflare checks
 
 - GitHub Actions successfully built, tested and deployed the private repository to Cloudflare Pages.
 - A synthetic enquiry submitted through the public form returned a receipt and was verified in D1.
@@ -24,7 +24,7 @@ The following checks record the earlier core-site release. The multimedia update
 
 These are viewport tests using the supported browser runtime, not physical-device or all-browser certification.
 
-## Interactions checked live
+## Earlier live interaction checks
 
 - Required form fields produce a focused error summary and associated invalid states.
 - Suggestion links select the right category.
@@ -38,12 +38,14 @@ These are viewport tests using the supported browser runtime, not physical-devic
 - Contact tabs changed the published contact route; Google Maps rendered after an explicit load action.
 - No application console errors were observed during these flows.
 
-## Multimedia update
+## Previous full multimedia audit
 
-- The final multimedia visual pass recorded 76 actual page/viewport checks across 29 routes, spanning 320, 390, 700, 768, 920, 1024, 1440 and 1920px widths. Every recorded check reported no horizontal overflow, no broken images and one main heading. This is a selected set of 76 checks, not a full route-by-width matrix.
-- All four slideshow states retained the same container height at each tested width of 390, 1024 and 1440px, without horizontal overflow.
-- The homepage presents four source-credited photographs with previous/next, direct selection and pause controls. Automated checks cover keyboard input, focus, reduced motion and background-page pausing.
-- The homepage recording selection and six-record newsroom preview lead into the full media room: eight photographs and six recordings, including two interviews.
+These results describe the published multimedia build before the six-photo homepage expansion. They remain a full-audit baseline rather than a claim that every combination was repeated for the new homepage update.
+
+- The multimedia visual pass recorded 76 actual page/viewport checks across 29 routes, spanning 320, 390, 700, 768, 920, 1024, 1440 and 1920px widths. Every recorded check reported no horizontal overflow, no broken images and one main heading. This is a selected set of 76 checks, not a full route-by-width matrix.
+- The earlier four-slide gallery retained the same container height at each tested width of 390, 1024 and 1440px, without horizontal overflow.
+- The previous build passed 21 automated tests for both Sites and Cloudflare targets.
+- The full media room contains eight photographs and six recordings, including two interviews; the six-record newsroom preview links into that catalogue.
 - Media filters, search and empty states were exercised in the browser.
 - Photo details exposed their date basis, credit, rights, dimensions, local download and original source. Closing the viewer restored focus to the opening control.
 - Video posters remained local until an explicit load action created the privacy-enhanced YouTube player. The Council on Foreign Relations recording played in the browser; closing the viewer removed its iframe.
@@ -51,9 +53,23 @@ These are viewport tests using the supported browser runtime, not physical-devic
 
 See the [media room](images/media-room-desktop.png) and [homepage slideshow](images/home-slideshow-desktop.png) illustrations. These checks do not certify captions, transcripts or continued availability across every external publisher.
 
+## Validation for the six-photo homepage update
+
+- Six engagement photographs are paired with six linked photographic thumbnails in a horizontal strip.
+- One 6.5-second timer advances the featured photograph and moves its active thumbnail into view, including at loop boundaries and after resize.
+- Previous/next, direct thumbnail selection, keyboard controls and touch scrolling remain available. Manual interaction and focus pause automatic rotation until Play is selected; a resting pointer allows rotation to continue.
+- Background tabs, an offscreen gallery and an open media dialog suspend rotation. Reduced-motion mode starts paused and does not silently restart after a preference change.
+- Homepage Watch & listen now exposes all six recordings. The media-room catalogue remains 14 records: eight photographs and six recordings, including two interviews.
+- The combined automated suite passed 23 tests.
+- Twelve targeted page/viewport checks covered the homepage at 320, 390, 700, 768, 1024, 1440, 1680 and 1920px, plus the newsroom and media room at 390 and 1440px. Every recorded check reported no horizontal overflow, no broken images and one main heading. Homepage checks also found six photographs, six linked thumbnails and six recordings.
+- Eighteen gallery states covered all six slides at 390, 1024 and 1440px. Gallery height remained unchanged within each width, with no horizontal overflow.
+- Observed automatic advance changed both the phone's featured photograph and horizontal-strip position while page position and gallery height remained fixed. The desktop feature advanced automatically with stable page position and gallery height.
+
+These 12 targeted checks and 18 gallery states are new evidence for this update. The earlier 76-check audit remains a separate baseline.
+
 ## Automated checks
 
-`node --test tests/*.test.mjs` passed 21 tests for both Sites and Cloudflare builds:
+`node --test tests/*.test.mjs` passed 23 tests for this update:
 
 1. Durable normalized storage without raw IP storage.
 2. Same-request retries and changed-payload conflicts.
@@ -75,7 +91,9 @@ See the [media room](images/media-room-desktop.png) and [homepage slideshow](ima
 18. Rendered media records preserve metadata, accessible controls and searchable deep links.
 19. The homepage slideshow exposes manual controls and public pages include the official social links.
 20. The media viewer requires a load action, rejects arbitrary embed URLs and stops playback on close or navigation.
-21. Slideshow focus, reduced-motion and background-state behaviour keep its controls predictable.
+21. One 6.5-second timer advances the photograph and horizontal strip through resize and loop boundaries.
+22. A resting pointer allows Play to advance; focus and strip interaction pause until explicitly resumed.
+23. Background tabs, offscreen galleries, media dialogs and reduced-motion settings suspend the correct rotation state.
 
 The Worker artifact validator also passed for the separate private Sites build. It checks bundled routes, the retained Site identity, D1 migration metadata, script hashes and security headers. GitHub CI runs verification on pushes and pull requests; the Cloudflare release workflow builds and tests before deploying changes to `main`.
 
