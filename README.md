@@ -41,7 +41,7 @@ The constitutional feature balances two institutional photographs with the Offic
 - A searchable document library and a downloadable review media kit with 16 files, about 2 MB, including eight source-credited photographs and machine-readable source catalogues.
 - Breadcrumbs, printable official-record pages and copyable record links.
 - A prominent enquiry and suggestion form with real server validation and a receipt reference.
-- A map that loads on request, alongside the published address and contact routes.
+- A real OpenStreetMap that loads on request, with interactive pan/zoom, fullscreen controls, an Open full map fallback and OSM directions to State House.
 - A private, access-protected review inbox for evaluating submissions.
 - Responsive navigation, keyboard support and reduced-motion behaviour.
 
@@ -55,6 +55,8 @@ The constitutional feature balances two institutional photographs with the Offic
 
 ![Searchable media room with photographs, recordings and interviews](images/media-room-desktop.png)
 
+![Interactive OpenStreetMap showing the State House compound with visible map attribution](images/openstreetmap-desktop.png)
+
 ## Engineering choices
 
 Pages are generated as lightweight HTML, with self-hosted fonts and optimized WebP photography. Cloudflare Pages serves the public prototype, with a Worker handling security headers and enquiry requests; D1 stores accepted submissions. The review inbox requires a separate secret and keeps it in memory only. GitHub Actions builds, tests and deploys the committed source from the private repository.
@@ -66,6 +68,8 @@ The review build saves messages for the project team. It does not send them to t
 The media catalogue separates event dates, publication dates and source-check dates. Video posters load locally; the YouTube player is created only after an explicit load action and removed when the viewer closes. The page also offers an original-source link. These choices keep attribution visible and avoid loading a third-party player as visitors browse.
 
 The photo feature and thumbnail strip share one rotation timer. Automatic advance continues with a pointer resting over the gallery; focus, manual navigation and thumbnail-strip interaction pause it until the visitor chooses Play. Rotation also suspends while the page is in the background, the gallery is offscreen or a media dialog is open. Reduced-motion mode starts paused and keeps every manual control available.
+
+The contact map uses OpenStreetMap's own interactive embed after the visitor chooses Load. Its marker, larger-map destination, directions and footer location link share the same State House compound centre, checked against [OSM way 87668568](https://www.openstreetmap.org/way/87668568), version 20. The marker identifies the compound rather than a visitor entrance. Map attribution links to [OpenStreetMap contributors and copyright terms](https://www.openstreetmap.org/copyright).
 
 ```mermaid
 flowchart LR
@@ -86,7 +90,11 @@ Official social destinations are [Facebook — NamibianPresidency](https://www.f
 
 ## Validation
 
-Validation for the six-photo update passed 23 automated tests, including synchronized feature/thumbnail advance, loop and resize behaviour, pointer/focus interaction and suspension safeguards. Twelve targeted page/viewport checks covered the homepage at 320, 390, 700, 768, 1024, 1440, 1680 and 1920px, plus the newsroom and media room at 390 and 1440px. Every check reported no horizontal overflow, no broken images and one main heading.
+The current map update passed all 27 tests, including four client tests for deferred loading, retry, configuration validation and fullscreen behaviour. Nine contact-page checks from 320 to 1920px reported no overflow, no broken images and no map iframe before Load. The real map loaded on desktop and a 390px phone viewport; browser zoom advanced from level 15 to 16, and OSM directions resolved to State House, Engelberg Street, Auasblick, Windhoek.
+
+The controlled browser rejected native fullscreen, and the Open full map fallback displayed correctly. Native expansion, exit and Escape handling are covered by mocked unit tests. The map update is published through GitHub Actions from the private source repository.
+
+The preceding six-photo update passed 23 automated tests, including synchronized feature/thumbnail advance, loop and resize behaviour, pointer/focus interaction and suspension safeguards. Twelve targeted page/viewport checks covered the homepage at 320, 390, 700, 768, 1024, 1440, 1680 and 1920px, plus the newsroom and media room at 390 and 1440px. Every check reported no horizontal overflow, no broken images and one main heading.
 
 All six photographs were checked at 390, 1024 and 1440px, for 18 stable-height states without overflow. Browser observations confirmed automatic photograph and horizontal-strip movement on a phone while page position and gallery height stayed fixed; the desktop feature also advanced without moving the page.
 

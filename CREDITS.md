@@ -1,4 +1,4 @@
-# Image, recording and insignia sources
+# Image, recording, map and insignia sources
 
 Prepared 30 November 2026 for the Office of the President review prototype. Portraits were upscaled to a 2048-pixel long edge using Lanczos interpolation and conservative luminance sharpening. This is pixel-based enhancement, with no generative face reconstruction or changes to pose, attire or composition. Unenhanced sources are retained in the private source repository. The commissioning user stated that reuse permission is available. Copyright and attribution remain with each original creator or publisher.
 
@@ -42,6 +42,12 @@ The six recordings remain hosted by their publishers on YouTube. Each website po
 | New Year 2026 message; published 31 December 2025 — `video-new-year-2026.webp` | **Namibian Presidency**. | [Original recording](https://www.youtube.com/watch?v=G4NEPz491sI). Official Presidency video and poster; playback remains with the original publisher. |
 | *A Love Letter to Namibia*, published 17 April 2026 — `video-energy-conference.webp` | **Namibian Presidency · RichAfricaConsultancy and ARC Productions**. | [Original film](https://www.youtube.com/watch?v=LjfVEFBD0vc). Film and poster retain their creators' rights. This is a film associated with the energy conference, not a recording of the full keynote. |
 | President-elect interview, 19 March 2025 — `video-sabc-interview.webp` | **SABC News**. | [Original interview](https://www.youtube.com/watch?v=q_svSXqBoJk). © SABC News. Recorded before Nandi-Ndaitwah took office; playback remains on the broadcaster's YouTube channel. |
+
+## OpenStreetMap and State House location
+
+Map data **© OpenStreetMap contributors**. Attribution and licensing details are available at [OpenStreetMap copyright](https://www.openstreetmap.org/copyright). The website loads OpenStreetMap's official interactive embed only after a visitor action and links to the original full map and directions service.
+
+The State House marker uses latitude **−22.591410**, longitude **17.100795**, rounded from the compound midpoint checked against [OpenStreetMap way 87668568](https://www.openstreetmap.org/way/87668568), version 20, on 30 November 2026. The [primary OSM object data](https://api.openstreetmap.org/api/0.6/way/87668568/full.json) provides the source geometry. This identifies the public compound rather than a visitor entrance. The written address is sourced separately from the [Office of the President contact page](https://op.gov.na/contact-us).
 
 ## Fonts
 

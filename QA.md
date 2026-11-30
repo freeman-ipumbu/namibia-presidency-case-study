@@ -1,6 +1,6 @@
 # Verification record
 
-Verification recorded on 30 November 2026 for the [Cloudflare prototype](https://ootp-namibia.pages.dev). The six-photo homepage update is published from private source commit `a580747b8ab9757f47c7be71eb28be69e1aa3a30` through successful GitHub Actions run `46455407499`. Its targeted validation is recorded below.
+Verification recorded on 30 November 2026 for the [Cloudflare prototype](https://ootp-namibia.pages.dev). The preceding six-photo homepage release published from private source commit `a580747b8ab9757f47c7be71eb28be69e1aa3a30` through successful GitHub Actions run `46455407499`. The newer OpenStreetMap update is published from source `0f071ed4c5f33cfb0861ad3aa4fd09daa74bc8b6` through successful GitHub Actions run `46458977576`, with the targeted checks below.
 
 ## Earlier deployed Cloudflare checks
 
@@ -35,7 +35,7 @@ These are viewport tests using the supported browser runtime, not physical-devic
 - Site search opened in its dialog and returned an enquiry result for “suggestion”.
 - The media lightbox opened and closed.
 - Mobile navigation closed with Escape and returned keyboard focus to its button.
-- Contact tabs changed the published contact route; Google Maps rendered after an explicit load action.
+- Contact tabs changed the published contact route; the earlier map rendered after an explicit load action.
 - No application console errors were observed during these flows.
 
 ## Previous full multimedia audit
@@ -53,7 +53,7 @@ These results describe the published multimedia build before the six-photo homep
 
 See the [media room](images/media-room-desktop.png) and [homepage slideshow](images/home-slideshow-desktop.png) illustrations. These checks do not certify captions, transcripts or continued availability across every external publisher.
 
-## Validation for the six-photo homepage update
+## Prior checks for the six-photo homepage release
 
 - Six engagement photographs are paired with six linked photographic thumbnails in a horizontal strip.
 - One 6.5-second timer advances the featured photograph and moves its active thumbnail into view, including at loop boundaries and after resize.
@@ -65,11 +65,23 @@ See the [media room](images/media-room-desktop.png) and [homepage slideshow](ima
 - Eighteen gallery states covered all six slides at 390, 1024 and 1440px. Gallery height remained unchanged within each width, with no horizontal overflow.
 - Observed automatic advance changed both the phone's featured photograph and horizontal-strip position while page position and gallery height remained fixed. The desktop feature advanced automatically with stable page position and gallery height.
 
-These 12 targeted checks and 18 gallery states are new evidence for this update. The earlier 76-check audit remains a separate baseline.
+These 12 targeted checks and 18 gallery states describe the preceding homepage release. The earlier 76-check audit remains a separate baseline.
+
+## OpenStreetMap update
+
+- State House uses OpenStreetMap's official interactive embed, created only after Load is selected. It loaded on desktop and a 390px phone viewport; observed browser zoom advanced from level 15 to 16.
+- The embed, larger map, directions and footer location link share the compound midpoint checked against [OSM way 87668568](https://www.openstreetmap.org/way/87668568), version 20: latitude −22.591410, longitude 17.100795. This is a compound location, not a visitor entrance.
+- The OSM directions destination resolved to State House, Engelberg Street, Auasblick, Windhoek.
+- The controlled browser rejected the native fullscreen request; the correct Open full map fallback displayed. Native expansion, exit and browser Escape are covered by mocked unit tests rather than a successful real-browser fullscreen run. Error handling restores the placeholder and permits retry.
+- Map loading accepts the fixed OSM embed origin and path, with validated marker parameters. Attribution links to [OpenStreetMap copyright](https://www.openstreetmap.org/copyright).
+- Nine contact-page viewport checks at 320, 390, 700, 768, 920, 1024, 1440, 1680 and 1920px reported no horizontal overflow, no broken images and no map iframe before explicit Load. The map canvas has no drawn-road overlay; its `::before` pseudo-element is absent.
+- All 27 combined tests passed, including the four client map tests. These nine map checks are separate from the earlier homepage and full multimedia audits; Cloudflare deployment `70f32579-16ea-4269-9519-f26105bfe72f` succeeded from the same source commit.
+
+![Actual OpenStreetMap with State House marker and attribution](images/openstreetmap-desktop.png)
 
 ## Automated checks
 
-`node --test tests/*.test.mjs` passed 23 tests for this update:
+The current `node --test tests/*.test.mjs` suite passed all 27 tests:
 
 1. Durable normalized storage without raw IP storage.
 2. Same-request retries and changed-payload conflicts.
@@ -94,6 +106,10 @@ These 12 targeted checks and 18 gallery states are new evidence for this update.
 21. One 6.5-second timer advances the photograph and horizontal strip through resize and loop boundaries.
 22. A resting pointer allows Play to advance; focus and strip interaction pause until explicitly resumed.
 23. Background tabs, offscreen galleries, media dialogs and reduced-motion settings suspend the correct rotation state.
+24. The real OpenStreetMap iframe loads only on request with a fixed source and browser attributes.
+25. Map errors restore the placeholder and allow retry while retaining the larger-map link.
+26. Map configuration rejects non-OSM origins, unsafe schemes, alternate paths and arbitrary markers.
+27. Mocked native fullscreen follows browser Escape; unsupported or rejected requests retain a usable fallback.
 
 The Worker artifact validator also passed for the separate private Sites build. It checks bundled routes, the retained Site identity, D1 migration metadata, script hashes and security headers. GitHub CI runs verification on pushes and pull requests; the Cloudflare release workflow builds and tests before deploying changes to `main`.
 
