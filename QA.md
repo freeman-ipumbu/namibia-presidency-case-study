@@ -1,6 +1,14 @@
 # Verification record
 
-Tested on 30 November 2026 for the private review release.
+Tested on 30 November 2026 for the public [Cloudflare prototype](https://ootp-namibia.pages.dev).
+
+## Deployed Cloudflare checks
+
+- GitHub Actions successfully built, tested and deployed the private repository to Cloudflare Pages.
+- A synthetic enquiry submitted through the public form returned a receipt and was verified in D1.
+- The protected inbox API returned HTTP 200 and contained the saved record. The synthetic record was closed after verification.
+- Unauthorised inbox access returned HTTP 401.
+- Public pages retain prototype labelling and search-engine exclusion; enquiry records remain access-key protected and are not sent to the Office of the President.
 
 ## Layout coverage
 
@@ -10,8 +18,9 @@ Tested on 30 November 2026 for the private review release.
 - Tablet navigation switches to the compact menu through 1050px, keeping the brand readable.
 - No horizontal page overflow remained. Each route has one main heading. The initially empty source on the hidden media lightbox was removed.
 - Desktop and phone views were visually inspected. The enquiry form appears directly after its compact mobile title; input text is at least 16px and category controls use two columns where space allows.
+- The constitutional feature was refined to balance two institutional photographs with its text. Its stacked tablet and phone layouts passed checks at 320, 390, 768, 920, 1024, 1440 and 1920px without horizontal overflow. See the [desktop illustration](images/constitutional-desktop.png).
 
-These are viewport tests in the supported in-app browser, not physical-device or all-browser certification.
+These are viewport tests using the supported browser runtime, not physical-device or all-browser certification.
 
 ## Interactions checked live
 
@@ -29,7 +38,7 @@ These are viewport tests in the supported in-app browser, not physical-device or
 
 ## Automated checks
 
-`node --test` passed 13 tests:
+`node --test tests/*.test.mjs` passed 15 tests:
 
 1. Durable normalized storage without raw IP storage.
 2. Same-request retries and changed-payload conflicts.
@@ -44,8 +53,10 @@ These are viewport tests in the supported in-app browser, not physical-device or
 11. Exclusion of the restricted inbox from search and sitemap discovery.
 12. Asset packaging rejects hidden files, backups and unlisted pages.
 13. A valid autofilled form can submit immediately, without an artificial delay.
+14. The Pages build serves every generated route and asset with CSP, correct 404 responses and durable protected enquiries.
+15. The Pages build blocks unexpected secrets and stale HTML while excluding private Sites folders.
 
-The Worker artifact validator also passed. It checks bundled routes, the retained Site identity, D1 migration metadata, script hashes and security headers. GitHub CI runs the test suite on pushes and pull requests.
+The Worker artifact validator also passed for the separate private Sites build. It checks bundled routes, the retained Site identity, D1 migration metadata, script hashes and security headers. GitHub CI runs verification on pushes and pull requests; the Cloudflare release workflow builds and tests before deploying changes to `main`.
 
 ## Portrait and resource checks
 

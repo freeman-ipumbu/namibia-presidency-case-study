@@ -2,9 +2,11 @@
 
 **A SolarSpin Technologies design and engineering case study.**
 
-An original website concept for the Office of the President of the Republic of Namibia, developed as a private review build in November 2026. The design brings presidential leadership, official statements, national priorities and public contact into one clear information system.
+An original website concept for the Office of the President of the Republic of Namibia, developed in November 2026. The design brings presidential leadership, official statements, national priorities and public contact into one clear information system.
 
-This repository documents the project. It is not an official government website or an announcement of appointment, endorsement or public launch. The application source and review inbox remain in a separate private repository.
+**[Explore the public prototype](https://ootp-namibia.pages.dev)**
+
+This repository documents the project. The prototype is not an official government website or an announcement of appointment, endorsement or an official launch. Application source remains in a separate private repository, and the review inbox requires a private access key.
 
 ![Desktop homepage](images/home-desktop.png)
 
@@ -19,6 +21,10 @@ The Presidency is presented as a living public record. Authentic institutional p
 The type system uses self-hosted **Newsreader** and **IBM Plex Sans**. Deep blue, restrained red, gold and cool mineral tones draw on national identity without turning the website into a campaign or a travel showcase.
 
 Verified formal portraits share a consistent frame, controlled crop and matching captions. Six portraits were carefully upscaled and sharpened to a 2048-pixel long edge using pixel-based processing, with no generative facial reconstruction. The heritage gallery brings Namibia’s former presidents into the same visual system, while current roles are checked against recent official records.
+
+The constitutional feature balances two institutional photographs with the Office’s mandate. The composition stacks cleanly on tablets and phones.
+
+![Constitutional feature with balanced institutional photography](images/constitutional-desktop.png)
 
 ## The experience
 
@@ -41,7 +47,7 @@ Verified formal portraits share a consistent frame, controlled crop and matching
 
 ## Engineering choices
 
-Pages are generated as lightweight HTML, with self-hosted fonts and optimized WebP photography. A Cloudflare Worker serves the website and handles enquiry requests; D1 stores accepted submissions. The review inbox requires a separate secret and keeps it in memory only.
+Pages are generated as lightweight HTML, with self-hosted fonts and optimized WebP photography. Cloudflare Pages serves the public prototype, with a Worker handling security headers and enquiry requests; D1 stores accepted submissions. The review inbox requires a separate secret and keeps it in memory only. GitHub Actions builds, tests and deploys the committed source from the private repository.
 
 Server validation, request size limits, origin checks, prepared database statements, idempotency and rate limits protect the submission flow. Security headers restrict browser capabilities and script sources. Submitted text is rendered through DOM text nodes.
 
@@ -64,7 +70,9 @@ Namibian facts and records were checked against the [Office of the President](ht
 
 ## Validation
 
-See [QA.md](QA.md) for the completed layout, interaction and backend checks, including the limits of those checks. These checks support the private review build; production governance and an official domain are separate launch decisions.
+The Cloudflare release passed 15 automated tests. A live form submission returned a receipt and was verified in D1 and the protected inbox; unauthorised inbox access returned HTTP 401. The constitutional feature was checked at seven widths without horizontal overflow.
+
+See [QA.md](QA.md) for the completed layout, interaction and backend checks, including their limits. These checks support the public prototype; production governance and an official domain remain separate launch decisions.
 
 ## Credits and reuse
 
